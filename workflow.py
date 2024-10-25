@@ -383,14 +383,14 @@ class AsyncSwarmRouter(SwarmRouter):
                 }
                 self.log_list.append(log_entry)
         
-        # Add our custom handler
+        # Add custom handler
         if not self.logger.handlers:
             handler = LogCaptureHandler(self.logs)
             formatter = logging.Formatter('%(asctime)s - %(levelname)s: %(message)s')
             handler.setFormatter(formatter)
             self.logger.addHandler(handler)
             
-            # Also add console handler
+            # Add console handler
             console_handler = logging.StreamHandler()
             console_handler.setFormatter(formatter)
             self.logger.addHandler(console_handler)
@@ -420,7 +420,7 @@ class AsyncSwarmRouter(SwarmRouter):
             self.logger.error(f"Error occurred while running task: {str(e)}")
             raise e
 
-# Move these functions outside the if __name__ == "__main__": block
+# Initialize the system
 async def initialize_system():
     # Initialize LightRAG and process documents
     rag = await load_and_process_documents("docs")
@@ -437,7 +437,7 @@ async def initialize_system():
         name="summarize-ai-swarm",
         description="Analyze and summarize documents based on user queries",
         max_loops=1,
-        agents=agent_list.copy(),  # Pass a copy of the agent list
+        agents=agent_list.copy(),  
         swarm_type="ConcurrentWorkflow"
     )
     
@@ -456,7 +456,7 @@ async def run_query(router, query):
         print(f"Error running query: {e}")
         return None
 
-# Keep the main block for direct script execution
+
 if __name__ == "__main__":
     # Setup logging
     logging.basicConfig(
@@ -475,5 +475,5 @@ if __name__ == "__main__":
             print(f"Error in main execution: {e}")
             raise e
 
-    # Run with proper asyncio handling
+
     asyncio.run(main())
